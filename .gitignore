@@ -46,3 +46,4 @@ CLAUDE.md
 .claude/
 .cursor/
 opencode.json
+tests/__har__/
