@@ -1,0 +1,9 @@
+version: '3.9'
+services:
+  playwright:
+    build:
+      dockerfile: ./Dockerfile.playwright
+    entrypoint: ["npx", "playwright", "test"]
+    volumes:
+      - ./test-reports:/app/test-reports
+      - ./tests/__screenshots__:/app/tests/__screenshots__

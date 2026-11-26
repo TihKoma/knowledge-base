@@ -1,0 +1,10 @@
+experiments: version
+version_file_path: ./package.json
+version_files: {
+  "./package.json": '''"version": "([^"]+)",''',
+}
+dockerfile: Dockerfile
+deploy_units: frontend
+box: frontend-box
+image: knowledge_base/frontend
+project: infradev

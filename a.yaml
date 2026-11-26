@@ -1,0 +1,435 @@
+service: knowledge_base_hd
+title: БЗ (frontend)
+
+shared:
+  requirements_lxc: &requirements_lxc
+    cores: 2
+    ram: 8GB
+    disk: 20GB
+    sandbox:
+      dns: dns64
+      priority:
+        class: SERVICE
+        subclass: HIGH
+      client_tags: GENERIC & LINUX & HDD & LXC
+      container_resource: 6771173972 # LXC контейнер с докером
+      privileged: true
+
+  requirements: &requirements
+    cores: 2
+    ram: 8GB
+    disk: 20GB
+    sandbox:
+      dns: dns64
+      priority:
+        class: SERVICE
+        subclass: HIGH
+
+arcanum:
+  auto_merge:
+    requirements:
+      - system: arcanum
+        type: comment_issues_closed
+      - system: arcanum
+        type: st_issue_linked
+        data:
+          in_commit_message: true
+  review:
+    auto_assign: true
+    disabling_policy: need_reason
+    skip_review_for: robots
+    groups:
+      # frontend-team:@id=0000 - Ревьювер Группа 1
+      # frontend-team:@id=0000 - Ревьювер Группа 2
+      # frontend-team:@id=0000 - Ревьювер ТЛ
+      - name: frontend-reviewers-1
+        roles:
+          - 'frontend-team:@id=0000'
+          - 'frontend-team:@id=0000'
+          - 'frontend-team:@id=0000'
+      - name: frontend-reviewers-2
+        roles:
+          - 'frontend-team:@id=0000'
+          - 'frontend-team:@id=0000'
+          - 'frontend-team:@id=0000'
+      - name: frontend-all
+        roles: 'frontend-team:@id=0000, frontend-team:@id=0000'
+    rules:
+      - authors: 'frontend-team:@id=0000'
+        reviewers:
+          name: frontend-reviewers-1
+          ship: 1
+          assign: 2
+      - authors: 'frontend-team:@id=0000'
+        reviewers:
+          name: frontend-reviewers-2
+          ship: 1
+          assign: 2
+      - authors: '!frontend-team:@id=0000, !frontend-team:@id=0000'
+        reviewers:
+          name: frontend-all
+          ship: 1
+          assign: 2
+ci:
+  includes:
+    common: infradev/templates/yaml/common.a.yaml
+    frontend_templates: infradev/templates/yaml/frontend.a.yaml
+
+  # robot-deploy https://vault.example.com/secret/sec-CHANGEME
+  secret: sec-CHANGEME
+  runtime:
+    sandbox-owner: INFRADEV
+
+  actions:
+    check-pr:
+      title: check pr before merge
+      flow: check-pr
+      triggers:
+        - on: pr
+          into: trunk
+
+    ai-review:
+      title: AI review
+      flow: ai-review
+      triggers:
+        - on: pr
+          into: trunk
+          required: false
+
+    compare-bundles:
+      title: check bundle size before merge
+      flow: compare-bundles
+      triggers:
+        - on: pr
+          into: trunk
+
+    ai-description:
+      title: Auto Description
+      flow: ai-description
+      triggers:
+        - on: pr
+          required: false
+
+    make-stand:
+      title: Развернуть веточку на стенде
+      flow: make-stand
+      triggers:
+        - on: pr
+          on-demand: true
+
+  releases:
+    release_frontend:
+      title: Knowledge base Helpy (frontend)
+      flow: release-flow
+      cleanup:
+        reasons:
+          - cancel
+      auto: false
+      branches:
+        pattern: releases/infradev/knowledge_base/frontend-v${major}.${minor}.0
+        auto-create: true
+      versions:
+        pattern: ${major}.${minor}.${patch}
+        initial:
+          major: '0'
+          minor: 1
+        default-increment: minor
+      filters:
+        - discovery: dir
+          ignore-sub-paths:
+            - '**.md'
+            - '**.env'
+            - '**.ini'
+            - '**.sh'
+            - '**.hjson'
+      stages:
+        - id: build
+          title: Build docker image
+        - id: testing
+          title: Release to testing
+        - id: production
+          title: Release to production
+
+  flows:
+    check-pr:
+      extends: frontend_templates#/ci/flows/check-pr-playwright
+      jobs:
+        test-unit:
+          title: Unit tests
+          needs: install
+          task: common/nodejs/npm/run
+          input:
+            config:
+              script: test-unit
+
+    ai-review:
+      extends: frontend_templates#/ci/flows/ai-review
+
+    compare-bundles:
+      extends: frontend_templates#/ci/flows/compare-bundles
+
+    ai-description:
+      extends: frontend_templates#/ci/flows/ai-description
+
+    make-stand:
+      extends: frontend_templates#/ci/flows/make-stand
+
+    release-flow:
+      title: Knowledge base Helpy (frontend)
+      cleanup-jobs:
+        cleanup-release-ticket:
+          title: Closing release ticket
+          task: common/tracker/cleanup_issue
+          input:
+            config:
+              secret:
+                key: STARTREK_OAUTH_TOKEN
+            transition:
+              status: cancelled
+              ignore_no_transition: true
+            update_template:
+              comment: Release ${context.version_info.full} canceled
+        infra-cleanup:
+          title: Closing event in Infra
+          task: common/monitoring/v2/infra_cleanup_v2
+          input:
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+              service_id: 8152
+
+      jobs:
+        # Stage: build
+        # ============================================================================================================================
+        build-docker-image:
+          title: Build Docker image
+          stage: build
+          task: common/misc/run_command
+          requirements: *requirements_lxc
+          attempts: 3
+          input:
+            config:
+              arc_mount_config:
+                enabled: true
+              secret_environment_variables:
+                - key: DOCKER_OAUTH
+                  secret_spec:
+                    key: DOCKER_REGISTRY_TOKEN
+                - key: S3_ACCESS_KEY_ID
+                  auto_decode: true
+                  secret_spec:
+                    uuid: sec-CHANGEME
+                    key: INFRADEV_S3_ACCESS_KEY_ID
+                - key: S3_ACCESS_SECRET_KEY
+                  auto_decode: true
+                  secret_spec:
+                    uuid: sec-CHANGEME
+                    key: INFRADEV_S3_ACCESS_SECRET_KEY
+              cmd_line: |
+                . ci/tasklet/registry/common/misc/run_command/docker/docker_setup_0.sh
+                docker login -u robot-deploy -p $DOCKER_OAUTH registry.example.com
+
+                cd $WORKSPACE_PATH/${context.config_info.dir}
+                ya tool releaser version -v ${context.version_info.full}
+
+                docker build -f Dockerfile . -t registry.example.com/infradev/knowledge_base/frontend:${context.version_info.full} \
+                --build-arg YENV=production \
+                --build-arg S3_ACCESS_KEY_ID=$S3_ACCESS_KEY_ID \
+                --build-arg S3_ACCESS_SECRET_KEY=$S3_ACCESS_SECRET_KEY
+
+                docker push registry.example.com/infradev/knowledge_base/frontend:${context.version_info.full}
+
+        # Stage: testing
+        # ============================================================================================================================
+
+        create-release-ticket:
+          title: Creating a release ticket in Tracker
+          needs: build-docker-image
+          stage: testing
+          task: common/tracker/create_issue
+          input:
+            config:
+              secret:
+                key: STARTREK_OAUTH_TOKEN
+              link:
+                queues:
+                  - INFRADEV
+                  - INFRADEVSUP
+            rules:
+              on_duplicate: UPDATE
+            template:
+              queue: INFRADEVRELEASE
+              assignee: ${context.flow_triggered_by}
+              fix_version: Knowledge Base Frontend ${context.version_info.major}.${context.version_info.minor}
+              followers:
+                - asinamati
+                - gg0sha
+                - photon
+                - ultramono
+              tags:
+                - frontend
+              abcServices:
+                - 'knowledge_base_hd'
+            update_template:
+              linked:
+                filter: 'Queue: INFRADEV,INFRADEVSUP'
+                comment: Release ${context.version_info.major}.${context.version_info.minor}.0 has been updated to ${context.version_info.full}
+
+        infra-create-test:
+          title: Creating an event in Infra
+          needs: create-release-ticket
+          stage: testing
+          task: common/monitoring/v2/infra_create_v2
+          input:
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+              doNotSendEmails: false
+              textual:
+                title: Release frontend ${context.version_info.full}
+                description: |-
+                  CI url: ${context.ci_url}
+                  Job id: ${context.job_instance_id.job_id}
+              status:
+                severity: MINOR
+                type: MAINTENANCE
+              placement:
+                service_id: 8152
+                environment_id: 13799
+                data_centers:
+                  - vla
+                  - klg
+                tickets:
+                  - ${tasks.create-release-ticket.issue.issue}
+
+        deploy-testing:
+          title: Roll out the assembly to test
+          needs: infra-create-test
+          stage: testing
+          task: common/deploy/create_release
+          input:
+            config:
+              stage_id: knowledge-base-hd-test
+              patches:
+                - docker:
+                    docker_image_ref:
+                      deploy_unit_id: frontend
+                      box_id: frontend-box
+                    image_name: infradev/knowledge_base/frontend:${context.version_info.full}
+
+        infra-close-test:
+          title: Closing event in Infra
+          task: common/monitoring/v2/infra_close_v2
+          needs: deploy-testing
+          stage: testing
+          input:
+            infra_identifier: ${tasks.infra-create-test.infra_identifier}
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+
+        update-release-ticket:
+          title: Transit release ticket to status "Ready For Test"
+          needs:
+            - deploy-testing
+          stage: testing
+          task: common/tracker/transit_issue
+          input:
+            transition:
+              ignore_no_transition: true
+              status: readyForTest
+            update_template:
+              summonees:
+                - ultramono
+              comment: Release [${context.version_info.full}](https://test.kb.example.com/) it is possible to test
+
+        # Stage: production
+        # ============================================================================================================================
+
+        qa-approve:
+          extends: common#/jobs/qa-approve
+          stage: production
+          needs:
+            - infra-close-test
+            - update-release-ticket
+          manual:
+            approvers:
+              service: knowledge_base_hd
+
+        dev-approve:
+          extends: common#/jobs/dev-approve
+          stage: production
+          needs: qa-approve
+          manual:
+            approvers:
+              service: knowledge_base_hd
+              duty: pool_helpy_frontend
+
+        infra-create-prod:
+          title: Creating an event in Infra
+          needs: dev-approve
+          stage: production
+          task: common/monitoring/v2/infra_create_v2
+          input:
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+              doNotSendEmails: false
+              textual:
+                title: Release frontend ${context.version_info.full}
+                description: |-
+                  CI url: ${context.ci_url}
+                  Job id: ${context.job_instance_id.job_id}
+              status:
+                severity: MINOR
+                type: MAINTENANCE
+              placement:
+                service_id: 8152
+                environment_id: 13800
+                data_centers:
+                  - sas
+                  - vla
+                  - klg
+                tickets:
+                  - ${tasks.create-release-ticket.issue.issue}
+
+        deploy-prod:
+          title: Roll out the assembly to production
+          needs: infra-create-prod
+          stage: production
+          task: common/deploy/create_release
+          input:
+            config:
+              stage_id: knowledge-base-hd-prod
+              patches:
+                - docker:
+                    docker_image_ref:
+                      deploy_unit_id: frontend
+                      box_id: frontend-box
+                    image_name: infradev/knowledge_base/frontend:${context.version_info.full}
+
+        infra-close-prod:
+          title: Closing event in Infra
+          task: common/monitoring/v2/infra_close_v2
+          needs: deploy-prod
+          input:
+            infra_identifier: ${tasks.infra-create-prod.infra_identifier}
+            config:
+              yav_infra_oauth_token_key: INFRA_OAUTH
+
+        close-release-ticket:
+          title: Closing the release ticket
+          needs: deploy-prod
+          stage: production
+          task: common/tracker/transit_issue
+          input:
+            transition:
+              ignore_no_transition: true
+              status: closed
+            update_template:
+              comment: |
+                Release [${context.version_info.full}](https://kb.example.com/) finished
+              linked:
+                filter: 'Queue: INFRADEV,INFRADEVSUP'
+                comment: |
+                  Linked release ticket for release #${context.version_info.full} resolved
+                transition:
+                  ignore_no_transition: true
+                  status: closed
+                  resolution: fixed
