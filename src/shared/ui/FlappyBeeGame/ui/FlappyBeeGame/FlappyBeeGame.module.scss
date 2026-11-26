@@ -1,0 +1,27 @@
+.wrap {
+  width: min(560px, 90vw);
+
+  text-align: center;
+}
+
+.canvas {
+  cursor: pointer;
+
+  display: block;
+
+  aspect-ratio: 560 / 320;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--g-color-line-generic);
+  border-radius: 16px;
+
+  background: linear-gradient(180deg, #e7f6ff 0%, #fff7df 100%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+.hint {
+  margin-top: var(--g-spacing-2);
+
+  font-size: 13px;
+  color: var(--g-color-text-secondary);
+}

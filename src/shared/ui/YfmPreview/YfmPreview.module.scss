@@ -1,0 +1,22 @@
+.preview {
+  padding: var(--g-spacing-3) 0;
+
+  font-family: var(--g-text-body-font-family);
+  font-size: var(--g-text-body-font-size);
+  line-height: var(--g-text-body-line-height);
+
+  :global {
+    li {
+      > h1,
+      > h2,
+      > h3,
+      > h4,
+      > h5,
+      > h6 {
+        .yfm-anchor {
+          margin-left: 0;
+        }
+      }
+    }
+  }
+}

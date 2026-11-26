@@ -1,0 +1,74 @@
+:global {
+  .rc-collapse {
+    &-motion {
+      transition:
+        height 0.3s,
+        opacity 0.3s;
+    }
+
+    &-panel-hidden {
+      display: none;
+    }
+  }
+
+  .rc-collapse-content-hidden {
+    display: none;
+  }
+
+  .rc-collapse-item {
+    border-bottom: 1px solid var(--g-color-line-generic);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .rc-collapse-header {
+    cursor: pointer;
+    user-select: none;
+
+    display: flex;
+    align-items: center;
+
+    padding: 16px 0;
+
+    outline: none;
+  }
+
+  .rc-collapse-body {
+    padding: var(--g-spacing-2) 0;
+    padding-bottom: 16px;
+  }
+
+  .rc-collapse-expand-icon {
+    order: 1;
+
+    margin-left: auto;
+  }
+
+  .rc-collapse-header .rc-collapse-extra {
+    margin: 0 16px 0 auto;
+  }
+
+  .rc-collapse-collapsible-header {
+    cursor: default;
+  }
+
+  .rc-collapse-collapsible-header .rc-collapse-title {
+    cursor: pointer;
+  }
+
+  .rc-collapse-collapsible-icon {
+    cursor: default;
+  }
+
+  .rc-collapse-content {
+    overflow: hidden;
+  }
+}
+
+.arrow {
+  &-expanded {
+    transform: rotate(180deg);
+  }
+}

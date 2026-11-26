@@ -1,0 +1,11 @@
+.root {
+  border-radius: 3px;
+
+  color: var(--g-color-text-misc-heavy);
+
+  background-color: var(--g-color-base-misc-light);
+
+  &:hover {
+    background-color: var(--g-color-base-misc-light-hover);
+  }
+}

@@ -1,0 +1,1 @@
+export { FlappyBeeGame } from './FlappyBeeGame';

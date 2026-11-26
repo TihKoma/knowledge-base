@@ -1,0 +1,154 @@
+.input-container {
+  position: relative;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--g-spacing-1);
+  align-items: center;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--g-spacing-1);
+  border: 1px solid var(--g-color-line-generic);
+  border-radius: var(--g-border-radius-m);
+
+  &.error {
+    border: 1px solid var(--g-color-line-danger);
+  }
+}
+
+.value {
+  flex-shrink: 1;
+
+  min-width: 0;
+  max-width: 100%;
+
+  :global(.g-label__text),
+  :global(.g-label__content) {
+    min-width: 0;
+  }
+}
+
+.focused {
+  border-color: var(--g-color-line-generic-active);
+}
+
+.sizer,
+.input {
+  overflow: hidden;
+
+  padding: 5px 8px;
+
+  font-family: var(--g-text-body-font-family);
+  font-size: var(--g-text-body-short-font-size);
+  font-weight: var(--g-text-body-font-weight);
+  line-height: var(--g-text-body-short-line-height);
+}
+
+.sizer {
+  position: absolute;
+
+  overflow: hidden;
+
+  max-width: 100%;
+
+  white-space: nowrap;
+
+  visibility: hidden;
+}
+
+.input {
+  position: relative;
+
+  display: inline-block;
+  flex-grow: 1;
+
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  border: none;
+
+  color: inherit;
+  vertical-align: top;
+
+  background-color: rgb(0 0 0 / 0%);
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--g-color-text-hint);
+  }
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--g-spacing-3);
+}
+
+.checkmark {
+  color: var(--g-color-base-brand);
+}
+
+.not-active-checkmark {
+  opacity: 0;
+}
+
+.menu {
+  max-height: 200px;
+
+  .spin-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--g-spacing-half);
+  }
+}
+
+.menu-item {
+  :global(.g-menu__item-content) {
+    overflow: hidden;
+    display: inline-block;
+
+    width: 100%;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    background-color: unset;
+  }
+}
+
+.active-menu-item {
+  background: var(--g-color-base-simple-hover) !important;
+}
+
+.disabled-menu-item {
+  cursor: default;
+}
+
+.popup {
+  overflow-y: auto;
+
+  max-height: 200px;
+}
+
+.error-screen,
+.empty-menu {
+  display: flex;
+  align-items: center;
+
+  padding: var(--g-spacing-1) var(--g-spacing-3);
+}
+
+.error-message {
+  margin-top: var(--g-spacing-half);
+}

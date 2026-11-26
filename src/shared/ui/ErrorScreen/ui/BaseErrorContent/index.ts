@@ -1,0 +1,1 @@
+export { BaseErrorContent } from './BaseErrorContent';

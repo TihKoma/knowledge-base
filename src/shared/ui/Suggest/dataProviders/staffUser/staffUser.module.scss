@@ -1,0 +1,19 @@
+.values {
+  display: contents;
+}
+
+.user-badge {
+  display: flex;
+  gap: var(--g-spacing-1);
+  align-items: center;
+
+  min-width: 0;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.active-menu-item {
+  background: var(--g-color-base-simple-hover) !important;
+}
