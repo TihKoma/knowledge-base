@@ -1,0 +1,24 @@
+host: &host 'kb.local.example.com'
+certs:
+  local.example.com: 'certs/local.example.com.private.pem,certs/local.example.com.pem'
+variables:
+  filename: '.env.development'
+  literal:
+    CONFIG_SSL_CRT_FILE:
+      value: certs/local.example.com.pem
+    CONFIG_SSL_KEY_FILE:
+      value: certs/local.example.com.private.pem
+    CONFIG_HOST:
+      value: *host
+    CONFIG_API_PROXY_URL:
+      value: https://api.example.com
+  secrets:
+    PLAYWRIGHT_OAUTH_TOKEN:
+      secretId: sec-CHANGEME
+      key: OAUTH_TOKEN
+  oauth:
+    CONFIG_OAUTH_TOKEN:
+      link: 'https://oauth.example.com/authorize?response_type=token&client_id=CHANGEME_CLIENT_ID'
+secrets:
+  existing:
+    'InternalRootCA.crt': 'certs/InternalRootCA.crt'
