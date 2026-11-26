@@ -1,0 +1,16 @@
+.label {
+  --_--height: 36px;
+  --_--border-radius: var(--g-border-radius-l);
+  --_--margin-inline: 12px;
+  --_--margin-addon-start: 40px;
+  --_--margin-addon-end: 40px;
+  --_--bg-color: var(--g-color-base-brand);
+  --_--bg-color-hover: var(--g-color-base-brand-hover);
+  --_--text-color: var(--g-color-text-brand-contrast);
+
+  user-select: none;
+
+  :global(.g-label__separator) {
+    margin-left: 0;
+  }
+}

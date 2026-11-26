@@ -1,0 +1,16 @@
+.drawer {
+  border-left: 1px solid var(--g-color-line-generic);
+}
+
+.drawer-fullscreen {
+  width: 100% !important;
+  border-left: none;
+
+  :global(.gn-drawer-item__resizer) {
+    display: none;
+  }
+}
+
+.veil {
+  opacity: 0 !important;
+}

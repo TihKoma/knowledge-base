@@ -1,0 +1,1 @@
+export { useDeleteQuestionClick } from './useDeleteQuestionClick';

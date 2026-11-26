@@ -1,0 +1,12 @@
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.description {
+  padding-bottom: var(--g-spacing-9);
+}
+
+.label {
+  padding-bottom: var(--g-spacing-2);
+}

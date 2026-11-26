@@ -1,0 +1,34 @@
+.container {
+  display: flex;
+
+  padding: var(--g-spacing-4) var(--g-spacing-5);
+  border-radius: var(--g-border-radius-xl);
+
+  background-color: var(--g-color-base-misc-light);
+
+  & > * {
+    flex-shrink: 0;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--g-spacing-1);
+}
+
+.icon {
+  margin-top: var(--g-spacing-1);
+  margin-right: var(--g-spacing-3);
+
+  opacity: 0.5;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: var(--g-spacing-6);
+}

@@ -1,0 +1,19 @@
+.container {
+  width: 90vw;
+  max-width: 480px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+.description {
+  display: block;
+
+  margin-bottom: 16px;
+}
+
+.radio-buttons {
+  margin-bottom: 22px;
+}
