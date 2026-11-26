@@ -1,0 +1,1 @@
+export { searchHistoryLocalStorage } from './localStorage';

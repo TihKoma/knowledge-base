@@ -1,0 +1,2 @@
+export const MAX_LENGTH_DESCRIPTION = 150;
+export const MIN_LENGTH_DESCRIPTION = 45;

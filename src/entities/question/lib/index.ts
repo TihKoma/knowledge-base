@@ -1,0 +1,1 @@
+export { getAnswerTitle } from './getAnswerTitle';
