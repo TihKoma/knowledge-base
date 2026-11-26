@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+build/
+dist/
+coverage/
+*.tsbuildinfo
+bundle-stats/
+
+# Environment files (keep the template only)
+.env
+.env.*
+!.env.example
+
+# Test artifacts
+test-reports/
+test-results/
+playwright-report/
+blob-report/
+tests/__screenshots__/darwin
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# Local dev HTTPS certificates and generated nginx CSP include
+certs/
+nginx/csp_nginx.conf
+
+# Arc-era tooling and AI agent instructions (internal)
+.arcignore
+.cursorignore
+CLAUDE.md
+.claude/
+.cursor/
+opencode.json
