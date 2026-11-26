@@ -1,0 +1,21 @@
+.container {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+}
+
+.header {
+  flex-shrink: 0;
+}
+
+.content {
+  scrollbar-gutter: stable both-edges;
+
+  overflow: auto;
+  flex-grow: 1;
+
+  padding: var(--g-spacing-10) calc(2 * var(--g-spacing-9));
+}

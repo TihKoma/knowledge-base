@@ -1,0 +1,46 @@
+@forward './theme';
+@forward './yfm';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  scrollbar-color: var(--g-color-scroll-corner) var(--g-color-scroll-track);
+
+  overflow: hidden;
+
+  margin: 0;
+
+  background-color: var(--g-color-base-background);
+
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--g-color-scroll-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    height: 56px;
+    border: 4px solid transparent;
+    border-radius: 8px;
+
+    background-color: var(--g-color-scroll-corner);
+    background-clip: content-box;
+  }
+}
+
+.MagicLink-UserFirstLetter {
+  color: var(--g-color-private-red-500-solid) !important;
+}
+
+.MagicLink-User {
+  color: var(--g-color-text-primary) !important;
+}
+
+.MagicLink:hover {
+  background: var(--g-color-base-float-hover) !important;
+}

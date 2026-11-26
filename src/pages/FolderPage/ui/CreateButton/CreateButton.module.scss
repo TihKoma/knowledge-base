@@ -1,0 +1,10 @@
+.list {
+  display: flex;
+  flex-direction: column;
+
+  padding: var(--g-spacing-1);
+}
+
+.list-item {
+  justify-content: flex-start;
+}

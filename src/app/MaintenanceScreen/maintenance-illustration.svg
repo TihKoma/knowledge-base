@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="191" viewBox="0 -4 242 200" fill="none">
+  <!-- Pink ellipse — clock background -->
+  <ellipse cx="76.54" cy="136" rx="57.62" ry="55.31" fill="#FFE9E7"/>
+
+  <!-- Coral rounded triangle — warning sign -->
+  <g transform="translate(162.2 69.1) rotate(6.18)">
+    <path d="M-3.5 -52C-3.5 -59 3.5 -59 3.5 -52L55 42C60 50 56 57 48 57L-48 57C-56 57 -60 50 -55 42Z" fill="#F5A598"/>
+  </g>
+
+  <!-- Clock face circle -->
+  <g transform="translate(21 78.6)">
+    <path d="M65.99 114.66C97.19 114.66 122.47 89.39 122.47 58.2C122.47 27 97.19 1.73 65.99 1.73C34.79 1.73 9.52 27 9.52 58.2C9.52 77.95 24.39 105.3 35.03 105.42C43.83 105.52 14.37 78.93 0.77 85.74" stroke="#384359" stroke-width="3.46" stroke-miterlimit="10"/>
+  </g>
+
+  <!-- Clock hands -->
+  <g transform="translate(95.39 124.41) rotate(103.42) translate(-21.74 -26.97)">
+    <path d="M13.78 0.85L33.11 30.44M33.11 30.44C33.18 30.66 33.03 30.24 33.11 30.44ZM33.11 30.44C35.86 34.53 40.11 38.97 41.73 34.31C43.03 30.57 37.72 29.91 33.11 30.44ZM33.11 30.44C31.9 30.58 34.47 30.15 33.11 30.44ZM33.11 30.44C19.03 33.44 1.14 52.88 1.14 52.88" stroke="#384359" stroke-width="3.1" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Exclamation mark — line -->
+  <g transform="translate(160.67 55.06) rotate(6.18) translate(-11.17 -25.08)">
+    <path d="M9.87 49.33C3.53 40.11 -1.54 14.41 3.53 6.11C9.87 -4.26 21.97 3.23 20.81 23.4C19.99 37.88 15.63 56.82 9.87 40.11" stroke="#384359" stroke-width="2.92"/>
+  </g>
+
+  <!-- Exclamation mark — dot -->
+  <g transform="translate(159.85 92.76) rotate(6.18) translate(-8.86 -8.3)">
+    <path d="M1.39 7.34C2.35 4.26 7.5 -0.96 13.49 2.73C20.98 7.34 11.76 18.28 4.27 14.25C1.97 13.01 4.46 8.3 8.31 7.34" stroke="#384359" stroke-width="2.92"/>
+  </g>
+</svg>

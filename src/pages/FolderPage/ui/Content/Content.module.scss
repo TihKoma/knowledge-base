@@ -1,0 +1,121 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-3);
+
+  &-edit {
+    gap: 20px;
+  }
+}
+
+.header {
+  display: flex;
+  gap: var(--g-spacing-2);
+  align-items: center;
+}
+
+.breadcrumbs {
+  flex-grow: 1;
+
+  min-width: 0;
+}
+
+.language-toggler {
+  flex-shrink: 0;
+
+  margin-left: auto;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-2);
+
+  overflow-wrap: break-word;
+}
+
+.name-input {
+  :global(.g-text-input__control) {
+    height: 54px;
+    padding: var(--g-spacing-2) var(--g-spacing-3);
+
+    font-family: var(--g-text-display-font-family);
+    font-size: var(--g-text-display-2-font-size);
+    font-weight: var(--g-text-display-font-weight);
+    line-height: var(--g-text-display-2-line-height);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-3);
+
+  padding-top: var(--g-spacing-3);
+}
+
+.child-list {
+  overflow: unset;
+
+  &-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+
+    min-height: 28px;
+  }
+
+  &-icon {
+    margin-right: var(--g-spacing-2);
+
+    color: var(--g-color-text-secondary);
+  }
+
+  &-footer {
+    display: flex;
+    gap: var(--g-spacing-2);
+    align-items: center;
+  }
+
+  &-empty {
+    :global {
+      .g-table__body .g-table__cell {
+        border-block: none !important;
+      }
+    }
+  }
+
+  :global {
+    .g-table__head {
+      display: none;
+    }
+
+    .g-table__body .g-table__row:nth-last-child(2) .g-table__cell {
+      border-block-end: none !important;
+    }
+
+    .g-table__body .g-table__row:last-child {
+      cursor: auto;
+
+      position: sticky;
+      bottom: -40px;
+
+      background: var(--g-color-base-background);
+
+      .g-table__cell {
+        padding-left: 0;
+        border-block-start: 1px solid var(--g-color-line-generic);
+      }
+    }
+
+    .g-table__row {
+      :local(.delete-button) {
+        opacity: 0;
+      }
+
+      &:hover :local(.delete-button) {
+        opacity: 1;
+      }
+    }
+  }
+}

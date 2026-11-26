@@ -1,0 +1,168 @@
+.g-root {
+  .yfm {
+    --yfm-font-family-sans: var(--g-text-body-font-family);
+    --yfm-font-family-monospace:
+      'Monaco', 'Consolas', 'Ubuntu Mono', 'Liberation Mono', 'DejaVu Sans Mono', 'Courier New', 'Courier', monospace;
+    --yfm-color-text: var(--g-color-text-primary);
+    --yfm-color-link: var(--g-color-base-info-heavy);
+    --yfm-color-link-hover: var(--g-color-base-info-heavy-hover);
+    --yfm-color-hljs-subst: var(--g-color-text-primary);
+    --yfm-color-hljs-comment: var(--g-color-text-hint);
+    --yfm-color-hljs-deletion: var(--g-color-text-danger-heavy);
+    --yfm-color-hljs-section: var(--g-color-text-danger-heavy);
+    --yfm-color-hljs-pseudo: var(--g-color-text-danger);
+    --yfm-color-hljs-literal: var(--g-color-text-positive);
+    --yfm-color-hljs-addition: var(--g-color-text-positive);
+    --yfm-color-hjs-background: var(--yfm-color-code-background);
+    --yfm-color-inline-code-background: var(--yfm-color-code-background);
+    --yfm-color-inline-code: var(--g-color-text-primary);
+    --yfm-color-hljs-meta: var(--g-color-text-info-heavy);
+    --yfm-color-hljs-meta-string: var(--g-color-text-info);
+    --yfm-colorify-gray: var(--g-color-text-secondary);
+    --yfm-colorify-orange: var(--g-color-text-warning);
+    --yfm-colorify-red: var(--g-color-text-danger);
+    --yfm-colorify-green: var(--g-color-text-positive);
+    --yfm-colorify-blue: var(--g-color-text-info);
+    --yfm-colorify-violet: var(--g-color-text-utility);
+    --yfm-file-icon-color: var(--g-color-text-secondary);
+    --yfm-color-base: var(--g-color-base-background);
+    --yfm-color-table: var(--yfm-color-text);
+    --yfm-color-border: var(--g-color-line-generic);
+
+    font-family: var(--g-text-body-font-family);
+    font-size: var(--g-text-body-1-font-size);
+    line-height: var(--g-text-body-1-line-height);
+    color: var(--g-color-text-primary);
+    word-wrap: break-word;
+
+    .yfm-tab:hover,
+    .yfm-tab:active {
+      color: var(--g-color-private-blue-500-solid);
+    }
+
+    .yfm-tab.active {
+      border-bottom-color: var(--g-color-private-blue-500-solid);
+    }
+
+    .g-md-yfm-tab__remove-button {
+      color: var(--g-color-text-secondary);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: var(--g-spacing-3) 0;
+
+      font-weight: var(--g-text-header-font-weight);
+    }
+
+    h1 {
+      font-size: var(--g-text-display-1-font-size);
+      line-height: var(--g-text-display-1-line-height);
+    }
+
+    h2 {
+      font-size: var(--g-text-header-2-font-size);
+      line-height: var(--g-text-header-2-line-height);
+    }
+
+    h3 {
+      font-size: var(--g-text-header-1-font-size);
+      line-height: var(--g-text-header-1-line-height);
+    }
+
+    h4 {
+      font-size: var(--g-text-subheader-3-font-size);
+      line-height: var(--g-text-subheader-3-line-height);
+    }
+
+    h5 {
+      font-size: var(--g-text-body-2-font-size);
+      line-height: var(--g-text-body-2-line-height);
+    }
+
+    h6 {
+      font-size: var(--g-text-body-1-font-size);
+      line-height: var(--g-text-body-1-line-height);
+    }
+
+    h1:not(:first-child),
+    h2:not(:first-child),
+    h3:not(:first-child),
+    h4:not(:first-child),
+    h5:not(:first-child),
+    h6:not(:first-child) {
+      margin-top: var(--g-spacing-8);
+    }
+
+    strong {
+      font-weight: var(--g-text-accent-font-weight);
+    }
+
+    p,
+    blockquote,
+    ul,
+    ol,
+    dl,
+    table,
+    pre,
+    hr,
+    .yfm-note {
+      margin: var(--g-spacing-3) 0;
+    }
+
+    ul pre,
+    ol pre,
+    dl pre {
+      margin-top: var(--g-spacing-3);
+    }
+
+    hr {
+      height: 2px;
+      margin: var(--g-spacing-3) 0;
+      padding: 0;
+      border: none;
+
+      background-color: var(--g-color-line-generic);
+    }
+
+    blockquote {
+      padding-left: var(--g-spacing-3);
+      border-color: var(--g-color-text-info);
+    }
+
+    dl dt {
+      margin-bottom: var(--g-spacing-1);
+    }
+
+    dl dd {
+      margin-bottom: var(--g-spacing-3);
+      padding: 0 var(--g-spacing-3);
+    }
+
+    ul,
+    ol {
+      padding-left: var(--g-spacing-8);
+    }
+
+    li {
+      margin-bottom: var(--g-spacing-3);
+    }
+
+    li + li {
+      margin-top: var(--g-spacing-3);
+    }
+
+    li p,
+    li blockquote {
+      margin-top: var(--g-spacing-3);
+    }
+
+    .yfm-cut-title {
+      user-select: auto;
+    }
+  }
+}

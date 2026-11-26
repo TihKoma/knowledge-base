@@ -1,0 +1,1 @@
+export { useTitleManager } from './useTitleManager';

@@ -1,0 +1,1 @@
+export { FolderPageSkeleton } from './FolderPageSkeleton';

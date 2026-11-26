@@ -1,0 +1,23 @@
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-1);
+  align-items: center;
+
+  padding: var(--g-spacing-10) 0 var(--g-spacing-2);
+  border-top: 1px solid var(--g-color-line-generic-accent);
+}
+
+.emptyIcon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.emptyTitle {
+  text-align: center;
+}
+
+.emptyDescription {
+  color: var(--g-color-text-secondary);
+  text-align: center;
+}

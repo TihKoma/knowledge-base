@@ -1,0 +1,41 @@
+.audience-label-wrapper {
+  display: flex;
+  flex-shrink: 1;
+
+  min-width: 0;
+}
+
+.label {
+  flex-shrink: 1;
+
+  min-width: 0;
+
+  :global {
+    .g-label__main-button {
+      display: contents;
+    }
+
+    .g-label__content {
+      display: block;
+
+      max-width: 100%;
+
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .g-label__value {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.audience-label-popup {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-1);
+
+  max-height: 300px;
+  padding: var(--g-spacing-1) var(--g-spacing-2);
+}
