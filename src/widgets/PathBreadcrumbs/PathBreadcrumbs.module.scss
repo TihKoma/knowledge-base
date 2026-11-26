@@ -1,0 +1,19 @@
+.container {
+  :global {
+    .g-breadcrumbs__divider {
+      padding: 0 var(--g-spacing-1);
+    }
+
+    .g-breadcrumbs__item {
+      color: var(--g-color-text-secondary);
+
+      &:last-child {
+        margin: unset;
+        padding: unset;
+
+        font-weight: unset;
+        color: var(--g-color-text-primary);
+      }
+    }
+  }
+}

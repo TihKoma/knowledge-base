@@ -1,0 +1,40 @@
+.control {
+  &-actual,
+  &-actual:hover {
+    color: var(--g-color-text-positive-heavy);
+
+    &::before {
+      background-color: var(--g-color-base-positive-light);
+    }
+
+    .icon {
+      color: var(--g-color-text-positive-heavy);
+    }
+  }
+
+  &-need-review,
+  &-need-review:hover {
+    color: var(--g-color-text-warning-heavy);
+
+    &::before {
+      background-color: var(--g-color-base-warning-light);
+    }
+
+    .icon {
+      color: var(--g-color-text-warning-heavy);
+    }
+  }
+
+  &-not-relevant,
+  &-not-relevant:hover {
+    color: var(--g-color-text-danger-heavy);
+
+    &::before {
+      background-color: var(--g-color-base-danger-light);
+    }
+
+    .icon {
+      color: var(--g-color-text-danger-heavy);
+    }
+  }
+}
